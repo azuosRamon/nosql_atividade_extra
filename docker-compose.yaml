@@ -1,0 +1,30 @@
+services:
+  app:
+    container_name: fastapi-mongo
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - MONGO_URI=mongodb://mongo:27017
+    depends_on:
+      - mongo
+    networks:
+      - app-network
+
+  mongo:
+    container_name: mongo
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - app-network
+volumes:
+  mongo_data:
+
+networks:
+  app-network:  # Definindo uma rede interna para a comunicação entre os containers
+    driver: bridge
